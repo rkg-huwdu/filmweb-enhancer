@@ -1,0 +1,173 @@
+/* --- Reklamy ------------------------------------------------------------ */
+/* Uwaga: .fa__wrapper opakowuje treść strony, więc celujemy w konkretne sloty. */
+html.fwe-noads [class~='fa'],
+html.fwe-noads [class*='faDesktop'],
+html.fwe-noads [class*='faMobile'],
+html.fwe-noads [class*='faWebBanner'],
+html.fwe-noads [class*='faWebCoverPhoto'],
+html.fwe-noads [class*='faRankingSidebar'],
+html.fwe-noads [class*='faCanalPlus'],
+html.fwe-noads [class*='advertButton'],
+html.fwe-noads iframe[src*='smartadserver.com'],
+html.fwe-noads [id^='sas_'] {
+  display: none !important;
+}
+
+/* --- Czas trwania na plakatach ----------------------------------------- */
+.fwe-duration {
+  display: none;
+}
+
+html.fwe-durations .fwe-duration {
+  display: block;
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  z-index: 2;
+  max-width: calc(100% - 8px);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font: 600 11px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.fwe-duration-host {
+  position: relative !important;
+}
+
+/* --- Ukryci użytkownicy ------------------------------------------------- */
+[data-fwe-hidden-user] {
+  display: none !important;
+}
+
+/* --- Przyciski nostr na profilu ----------------------------------------- */
+#fwe-profile-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  pointer-events: auto;
+}
+
+#fwe-profile-actions button {
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font: 600 14px/1.4 inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#fwe-profile-actions button:hover,
+#fwe-profile-actions button:focus-visible {
+  border-color: #ffc200;
+  color: #ffc200;
+}
+
+/* --- Dostępność w moich serwisach VOD ----------------------------------- */
+.fwe-vod {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  max-width: calc(100% - 44px); /* lewy górny róg zajmuje wstążka z gwiazdką */
+  padding: 3px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font: 700 10px/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fwe-vod img {
+  display: block;
+  width: 34px;
+  height: 17px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #fff;
+  /* style serwisu dla <img> w plakatach nie mogą rozciągnąć logo */
+  position: static !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  opacity: 1 !important;
+}
+
+.fwe-vod b {
+  padding: 0 2px;
+}
+
+/* --- Bez strony głównej doklejanej na dole ------------------------------ */
+/* Samo pobranie blokuje reguła sieciowa (rules/homefeed.json); to zabezpieczenie na
+   wypadek, gdyby strona została doklejona wcześniej albo reguły nie były dostępne. */
+html.fwe-nofeed #site > .page ~ .page.HomePage {
+  display: none !important;
+}
+
+/* --- Widok kompaktowy --------------------------------------------------- */
+/* Nagłówki i stopki sekcji: mniej pustego miejsca */
+html.fwe-compact .page__header {
+  padding-top: 12px !important;
+}
+
+html.fwe-compact .page__header--contribs {
+  padding-bottom: 8px !important;
+}
+
+html.fwe-compact .page__navigation {
+  padding-bottom: 12px !important;
+}
+
+html.fwe-compact .page__moreButton {
+  padding-bottom: 12px !important;
+}
+
+/* Strona główna: bez baneru promocyjnego, konkursów/ankiet i bloku linków SEO */
+html.fwe-compact .homeSummarySection,
+html.fwe-compact .takePartSection,
+html.fwe-compact .takePartSectionPlaceholder,
+html.fwe-compact .homeListSeoSection {
+  display: none !important;
+}
+
+html.fwe-compact .personTrendsSection {
+  padding-top: 16px !important;
+  padding-bottom: 8px !important;
+}
+
+/* Karta filmu: niższy kadr w nagłówku, ciaśniejsza sekcja z plakatem */
+html.fwe-compact .filmCoverSection__wrapper {
+  min-height: 400px !important;
+  padding-top: 166px !important;
+}
+
+html.fwe-compact .filmCoverSection__trailerLink {
+  top: 200px !important;
+  left: 72% !important;
+  transform: translate(-50%, -50%) scale(0.6) !important;
+}
+
+html.fwe-compact .filmPosterSection {
+  padding-top: 16px !important;
+  padding-bottom: 8px !important;
+}
+
+html.fwe-compact .filmPosterSection__container {
+  padding-bottom: 24px !important;
+}
+
+html.fwe-compact .quizSection,
+html.fwe-compact .contributeSection {
+  display: none !important;
+}

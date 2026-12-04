@@ -1,0 +1,34 @@
+{
+  "name": "filmweb-enhancer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dodatek do przeglądarki wzbogacający filmweb.pl",
+  "homepage": "https://github.com/rkg-huwdu/filmweb-enhancer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rkg-huwdu/filmweb-enhancer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rkg-huwdu/filmweb-enhancer/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "gen:dark": "node scripts/gen-dark.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "npm run build && node scripts/e2e.mjs",
+    "test:e2e:nostr": "npm run build && node scripts/e2e-nostr.mjs",
+    "icons": "node scripts/gen-icons.mjs",
+    "safari": "xcrun safari-web-extension-converter dist/safari --project-location safari --app-name 'Filmweb Enhancer' --bundle-identifier pl.filmweb.enhancer --no-open"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.34",
+    "puppeteer-core": "^26.0.0",
+    "ws": "^8.23.1"
+  },
+  "dependencies": {
+    "nostr-tools": "^2.26.1"
+  }
+}

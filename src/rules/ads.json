@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "initiatorDomains": ["filmweb.pl"],
+      "requestDomains": [
+        "smartadserver.com",
+        "sascdn.com",
+        "doubleclick.net",
+        "googlesyndication.com",
+        "googleadservices.com",
+        "adservice.google.com",
+        "adservice.google.pl",
+        "nsaudience.pl",
+        "onaudience.com",
+        "adocean.pl",
+        "criteo.com",
+        "criteo.net",
+        "rubiconproject.com",
+        "adnxs.com",
+        "pubmatic.com",
+        "amazon-adsystem.com",
+        "teads.tv"
+      ],
+      "resourceTypes": [
+        "sub_frame",
+        "script",
+        "image",
+        "xmlhttprequest",
+        "media",
+        "ping",
+        "stylesheet",
+        "other"
+      ]
+    }
+  }
+]

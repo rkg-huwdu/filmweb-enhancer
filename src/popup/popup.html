@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Filmweb Enhancer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../icons/32.png" alt="" width="24" height="24" />
+      <h1>Filmweb Enhancer</h1>
+    </header>
+
+    <section class="toggles">
+      <label class="row">
+        <span>
+          <strong>Wyłącz reklamy</strong>
+          <small>Ukrywa banery i blokuje serwery reklam</small>
+        </span>
+        <input type="checkbox" data-setting="blockAds" />
+      </label>
+      <label class="row">
+        <span>
+          <strong>Tryb ciemny</strong>
+          <small>Ciemna kolorystyka całego serwisu</small>
+        </span>
+        <input type="checkbox" data-setting="darkMode" />
+      </label>
+      <label class="row">
+        <span>
+          <strong>Czas trwania na plakatach</strong>
+          <small>Dla seriali i programów: średni czas odcinka</small>
+        </span>
+        <input type="checkbox" data-setting="showDuration" />
+      </label>
+      <label class="row">
+        <span>
+          <strong>Widok kompaktowy</strong>
+          <small>Mniejsze odstępy, niższy kadr na karcie filmu, bez bloków promocyjnych</small>
+        </span>
+        <input type="checkbox" data-setting="compact" />
+      </label>
+      <label class="row">
+        <span>
+          <strong>Bez strony głównej na dole</strong>
+          <small>Nie doładowuj strony głównej po przewinięciu do końca</small>
+        </span>
+        <input type="checkbox" data-setting="noHomeFeed" />
+      </label>
+      <label class="row">
+        <span>
+          <strong>Karta filmu po najechaniu</strong>
+          <small>Opis, ocena i dostępność w VOD</small>
+        </span>
+        <input type="checkbox" data-setting="hoverCard" />
+      </label>
+      <!-- NOSTR-OFF: blog i wiadomości tymczasowo wyłączone
+      <label class="row">
+        <span>
+          <strong>Blog i wiadomości (nostr)</strong>
+          <small>Przyciski na profilach użytkowników</small>
+        </span>
+        <input type="checkbox" data-setting="nostr" />
+      </label>
+      <div class="links">
+        <a href="#" data-app="wiadomosci">Wiadomości</a>
+        <a href="#" data-app="blog">Mój blog</a>
+        <a href="#" data-app="tozsamosc">Tożsamość</a>
+      </div>
+      -->
+    </section>
+
+    <section>
+      <h2>Moje serwisy VOD</h2>
+      <div id="vod" role="group" aria-label="Moje serwisy VOD"><span class="hint">Wczytuję listę serwisów…</span></div>
+      <label class="row compact">
+        <span><strong>Pokazuj tylko moje serwisy</strong></span>
+        <input type="checkbox" data-setting="onlyMyVod" />
+      </label>
+      <p class="hint">Tytuły dostępne w Twoich serwisach mają logo serwisu na plakacie, a na karcie filmu Twoje serwisy są na górze listy.</p>
+    </section>
+
+    <section>
+      <h2>Ukryci użytkownicy</h2>
+      <form id="add-user">
+        <input
+          id="nick"
+          type="text"
+          placeholder="Nick lub adres profilu"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Nick użytkownika do ukrycia"
+        />
+        <button type="submit">Ukryj</button>
+      </form>
+      <p id="error" role="alert" hidden></p>
+      <ul id="users"></ul>
+      <p id="empty" class="hint">Aktywność wskazanych osób zniknie z filmweb.pl.</p>
+    </section>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
