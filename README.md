@@ -4,7 +4,7 @@ Dodatek do Chrome, Firefoksa i Safari, który wzbogaca [filmweb.pl](https://www.
 
 | Funkcja | Jak działa |
 | --- | --- |
-| **Bez reklam** | Ogranicza ładowanie reklam, ukrywa sloty reklamowe i blokuje serwery reklam regułami sieciowymi. |
+| **Bez reklam** | Blokuje flagę serwisu `window.IRI.csa` na `Promise.resolve(false)` (i `IRI_DA = true`), więc Filmweb sam nie ładuje reklam. Do tego ukrywa sloty reklamowe w CSS i blokuje serwery reklam regułami sieciowymi. |
 | **Tryb ciemny** | Ciemne nadpisania kolorów wygenerowane z arkuszy serwisu + przeliczanie w locie stylów tworzonych w JS (panel ocen, profil). |
 | **Czas trwania na plakatach** | Plakietka `2h 22m`; dla seriali i programów średni czas odcinka (`45m / odc.`). |
 | **Karta filmu po najechaniu** | Tytuł, ocena, gatunek, twórcy, opis oraz gdzie obejrzeć w VOD (abonament / wypożyczenie / zakup z cenami), z licznikiem ofert. Dla gier bez sekcji VOD. |
@@ -30,27 +30,7 @@ npm run build        # → dist/chrome, dist/firefox, dist/safari
 
 - **Chrome / Edge / Brave:** `chrome://extensions` → Tryb dewelopera → „Załaduj rozpakowane” → `dist/chrome`.
 - **Firefox (128+):** `about:debugging#/runtime/this-firefox` → „Załaduj tymczasowy dodatek” → `dist/firefox/manifest.json`.
-- **Safari (16.4+):** wymaga Xcode. `npm run safari` tworzy projekt w `safari/`; zbuduj go w Xcode i włącz rozszerzenie w ustawieniach Safari. Pełne blokowanie wymaga skryptów `world: "MAIN"` — w starszych Safari reklamy są tylko ukrywane i blokowane sieciowo.
-
-## Obfuskacja skryptu strony
-
-`src/content/page-world.js` jest wygenerowanym, obfuskowanym plikiem. Build kopiuje go bez dalszych przekształceń do każdej paczki. Zwykłe `npm ci && npm run build` nie wymaga prywatnego źródła ani jego ponownej obfuskacji.
-
-Do edycji zachowaj czytelną wersję poza Git albo w ignorowanym katalogu `.private/`. Po zmianie źródła uruchom:
-
-```sh
-npm run obfuscate:ads -- /pełna/ścieżka/page-world.source.js
-# Bez argumentu: czyta .private/page-world.source.js
-npm test
-npm run test:ads:build
-npm run test:e2e:ads  # lokalny Chrome/Chromium, bez łączenia z Filmwebem
-```
-
-Wersja `javascript-obfuscator` jest przypięta, a seed stały, więc ten sam plik wejściowy daje ten sam wynik. Obfuskacja obejmuje nazwy, przepływ sterowania, dodatkowe martwe gałęzie i tablice tekstów kodowane RC4. Skrypt nie wymaga `eval`, map źródeł, zdalnego kodu ani zmian uprawnień dodatku. Testy wykonują rzeczywisty wygenerowany kod przy zablokowanym dynamicznym generowaniu kodu.
-
-Obfuskacja utrudnia analizę, lecz nie zapewnia tajności: przeglądarka musi wykonać kod, wcześniejsze wersje pozostają w historii Git, a CSS, reguły sieciowe i testy opisujące zachowanie są jawne. Czytelnego źródła nie należy dodawać do publicznego repozytorium.
-
-Ten wariant jest przeznaczony do instalacji ręcznej opisanej powyżej. [Chrome Web Store](https://developer.chrome.com/docs/webstore/program-policies/code-readability) i [Mozilla Add-ons](https://extensionworkshop.com/documentation/publish/add-on-policies/) zabraniają obfuskowanego kodu; wydanie zgłaszane do tych katalogów wymaga czytelnej implementacji zamiast tego pliku. Zasady Mozilli obejmują także podpisywane dodatki rozpowszechniane poza katalogiem.
+- **Safari (16.4+):** wymaga Xcode. `npm run safari` tworzy projekt w `safari/`; zbuduj go w Xcode i włącz rozszerzenie w ustawieniach Safari. Blokada `IRI.csa` wymaga skryptów `world: "MAIN"` — w starszych Safari reklamy są tylko ukrywane i blokowane sieciowo.
 
 ## Blog i wiadomości (nostr) — tymczasowo wyłączone
 
