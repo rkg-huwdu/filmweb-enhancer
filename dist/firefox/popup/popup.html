@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Filmweb Enhancer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../icons/32.png" alt="" width="24" height="24" />
+      <h1>Filmweb Enhancer</h1>
+    </header>
+
+    <section class="toggles">
+      <label class="row">
+        <span>
+          <strong>Tryb ciemny</strong>
+          <small>Ciemna kolorystyka całego serwisu</small>
+        </span>
+        <input type="checkbox" data-setting="darkMode" />
+      </label>
+      <label class="row">
+        <span>
+          <strong>Czas trwania na plakatach</strong>
+          <small>Dla seriali i programów: średni czas odcinka</small>
+        </span>
+        <input type="checkbox" data-setting="showDuration" />
+      </label>
+      <label class="row">
+        <span>
+          <strong>Bez strony głównej na dole</strong>
+          <small>Nie doładowuj strony głównej po przewinięciu do końca</small>
+        </span>
+        <input type="checkbox" data-setting="noHomeFeed" />
+      </label>
+      <label class="row">
+        <span>
+          <strong>Karta filmu po najechaniu</strong>
+          <small>Opis, ocena i dostępność w VOD</small>
+        </span>
+        <input type="checkbox" data-setting="hoverCard" />
+      </label>
+    </section>
+
+    <button type="button" id="open-options" class="more">Więcej ustawień i moje konto</button>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

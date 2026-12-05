@@ -1,0 +1,15 @@
+/* Podstawa trybu ciemnego. Reszta: generated.css (automat) i fixes.css (ręczne poprawki). */
+html.fwe-dark {
+  color-scheme: dark;
+  background: #171717;
+}
+
+html.fwe-dark body {
+  background-color: #171717;
+  color: #d8d8d8;
+}
+
+html.fwe-dark ::selection {
+  background: #ffc200;
+  color: #171717;
+}

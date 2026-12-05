@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Filmweb Enhancer — ustawienia</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body class="options">
+    <header>
+      <img src="../icons/32.png" alt="" width="24" height="24" />
+      <h1>Filmweb Enhancer — ustawienia</h1>
+    </header>
+
+    <p class="intro">Podstawowe przełączniki są w okienku dodatku (ikona na pasku przeglądarki). Tutaj jest cała reszta.</p>
+
+    <section>
+      <h2>Moje konto Filmweb</h2>
+      <p id="account-status" class="hint">Sprawdzam zapisane dane…</p>
+      <div class="actions">
+        <button type="button" id="account-refresh">Odśwież</button>
+        <button type="button" id="export-csv" disabled>Eksport CSV</button>
+        <button type="button" id="export-json" disabled>Eksport JSON</button>
+      </div>
+      <p id="account-progress" class="hint" role="status" hidden></p>
+    </section>
+
+    <section>
+      <h2>Moje oceny</h2>
+      <p class="hint">Te funkcje korzystają z Twoich ocen — wymagają zalogowania na filmweb.pl i danych konta pobranych powyżej.</p>
+      <label class="row">
+        <span>
+          <strong>Oznaczaj obejrzane</strong>
+          <small>Przygasza na listach tytuły, które już oceniłeś</small>
+        </span>
+        <input type="checkbox" data-setting="markWatched" />
+      </label>
+      <label class="row">
+        <span>
+          <strong>Tylko nieobejrzane</strong>
+          <small>Ukrywa ocenione tytuły w rankingach, listach i wyszukiwarce</small>
+        </span>
+        <input type="checkbox" data-setting="hideWatched" />
+      </label>
+      <label class="row">
+        <span>
+          <strong>Ocenianie z karty</strong>
+          <small>Ocena i „chcę obejrzeć” prosto z karty po najechaniu</small>
+        </span>
+        <input type="checkbox" data-setting="quickActions" />
+      </label>
+      <label class="row">
+        <span>
+          <strong>Skróty klawiszowe</strong>
+          <small>/ szukaj · 1–9, 0 oceń · W chcę obejrzeć · ? ściąga</small>
+        </span>
+        <input type="checkbox" data-setting="shortcuts" />
+      </label>
+    </section>
+
+    <section>
+      <h2>Karta filmu</h2>
+      <label class="row">
+        <span>
+          <strong>Link do Hexa</strong>
+          <small>Przycisk „Obejrzyj w Hexa” na karcie po najechaniu</small>
+        </span>
+        <input type="checkbox" data-setting="hexaLink" />
+      </label>
+    </section>
+
+    <section>
+      <h2>Moje serwisy VOD</h2>
+      <div id="vod" role="group" aria-label="Moje serwisy VOD"><span class="hint">Wczytuję listę serwisów…</span></div>
+      <label class="row compact">
+        <span><strong>Pokazuj tylko moje serwisy</strong></span>
+        <input type="checkbox" data-setting="onlyMyVod" />
+      </label>
+      <p class="hint">Tytuły dostępne w Twoich serwisach mają logo serwisu na plakacie, a na karcie filmu Twoje serwisy są na górze listy.</p>
+    </section>
+
+    <section>
+      <h2>Ukryci użytkownicy</h2>
+      <form id="add-user">
+        <input
+          id="nick"
+          type="text"
+          placeholder="Nick lub adres profilu"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Nick użytkownika do ukrycia"
+        />
+        <button type="submit">Ukryj</button>
+      </form>
+      <p id="error" role="alert" hidden></p>
+      <ul id="users"></ul>
+      <p id="empty" class="hint">Aktywność wskazanych osób zniknie z filmweb.pl.</p>
+    </section>
+
+    <script src="options.js"></script>
+  </body>
+</html>

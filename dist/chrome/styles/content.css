@@ -1,0 +1,121 @@
+/* --- Czas trwania na plakatach ----------------------------------------- */
+.fwe-duration {
+  display: none;
+}
+
+html.fwe-durations .fwe-duration {
+  display: block;
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  z-index: 2;
+  max-width: calc(100% - 8px);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font: 600 11px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.fwe-duration-host {
+  position: relative !important;
+}
+
+/* --- Ukryci użytkownicy ------------------------------------------------- */
+[data-fwe-hidden-user] {
+  display: none !important;
+}
+
+/* --- Obejrzane ---------------------------------------------------------- */
+.fwe-watched {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  z-index: 2;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #7ee08f;
+  font: 700 11px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html.fwe-watched-dim [data-fwe-watched] {
+  opacity: 0.35;
+  transition: opacity 0.15s;
+}
+
+html.fwe-watched-dim [data-fwe-watched]:hover,
+html.fwe-watched-dim [data-fwe-watched]:focus-within {
+  opacity: 1;
+}
+
+html.fwe-watched-hide [data-fwe-watched-item] {
+  display: none !important;
+}
+
+/* --- Komunikaty szybkich akcji ------------------------------------------ */
+#fwe-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 2147483001;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(20, 20, 20, 0.94);
+  color: #fff;
+  font: 600 14px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* --- Dostępność w moich serwisach VOD ----------------------------------- */
+.fwe-vod {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  max-width: calc(100% - 44px); /* lewy górny róg zajmuje wstążka z gwiazdką */
+  padding: 3px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font: 700 10px/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fwe-vod img {
+  display: block;
+  width: 34px;
+  height: 17px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #fff;
+  /* style serwisu dla <img> w plakatach nie mogą rozciągnąć logo */
+  position: static !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  opacity: 1 !important;
+}
+
+.fwe-vod b {
+  padding: 0 2px;
+}
+
+/* --- Bez strony głównej doklejanej na dole ------------------------------ */
+/* Samo pobranie blokuje reguła sieciowa (rules/homefeed.json); to zabezpieczenie na
+   wypadek, gdyby strona została doklejona wcześniej albo reguły nie były dostępne. */
+html.fwe-nofeed #site > .page ~ .page.HomePage {
+  display: none !important;
+}

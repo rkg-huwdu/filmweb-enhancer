@@ -1,0 +1,8 @@
+/* Ręczne poprawki trybu ciemnego — miejsca, których automat nie rozpoznaje. */
+
+/* Wstążka z gwiazdką na plakacie: żółty kształt jest rysowany pseudoelementem, a nie tłem,
+   więc reguła „czarne na żółtym” sama go nie wykrywa. Zawartość wstążki zostaje czarna. */
+html.fwe-dark [class*='__ribbon'] {
+  --fwe-ink: #111;
+  color: #111;
+}

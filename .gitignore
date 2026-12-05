@@ -1,0 +1,8 @@
+node_modules/
+# Z dist/ w repo są tylko gotowe do wczytania wersje dla Chrome i Firefoksa.
+dist/*
+!dist/chrome/
+!dist/firefox/
+safari/
+.omc/
+.DS_Store
