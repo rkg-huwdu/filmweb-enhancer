@@ -10,7 +10,6 @@ const watch = process.argv.includes('--watch');
 
 const ENTRIES = {
   content: 'content/index.js',
-  'page-world': 'content/page-world.js',
   background: 'background.js',
   'popup/popup': 'popup/popup.js',
   // NOSTR-OFF: 'app/app': 'app/app.js',
@@ -36,7 +35,8 @@ const TARGETS = {
       gecko: {
         id: 'filmweb-enhancer@rkg-huwdu',
         strict_min_version: '128.0',
-        data_collection_permissions: { required: ['none'] },
+        // Dopasowanie Hexa przesyła tytuł do zewnętrznego API metadanych.
+        data_collection_permissions: { required: ['websiteContent'] },
       },
     },
   }),
@@ -52,6 +52,8 @@ async function buildTarget(name, adapt, bundles) {
     await mkdir(dirname(dest), { recursive: true });
     await writeFile(dest, file.contents);
   }
+  // Zachowaj obfuskację dokładnie w postaci zapisanej w repozytorium.
+  await cp(join(src, 'content', 'page-world.js'), join(out, 'page-world.js'));
   for (const item of STATIC) {
     await cp(join(src, item), join(out, item), { recursive: true });
   }

@@ -1,5 +1,7 @@
 // Karta z informacjami o tytule (i dostępnością w VOD) po najechaniu na plakat.
 import { filmIdFromPosterUrl } from '../lib/duration.js';
+import { hexaSearchUrl, hexaTitle, hexaTitleUrl } from '../lib/hexa.js';
+import { api } from '../lib/settings.js';
 import {
   applyMyServices,
   formatCount,
@@ -55,6 +57,11 @@ const STYLE = `
   .included .label { color: #5fd07a; }
   li.mine { box-shadow: inset 3px 0 #ffc200; padding-left: 8px; }
   .more { margin-top: 6px; font-size: 12px; }
+  .hexa-link { display: block; margin-top: 12px; padding: 9px 12px; border-radius: 6px;
+               border: 1px solid #665220; background: #2a2519; color: #ffd66b;
+               font-weight: 600; text-align: center; }
+  .hexa-link:hover, .hexa-link:focus-visible { background: #3a301b; color: #ffe6a4; }
+  .hexa-link:focus-visible { outline: 2px solid #ffc200; outline-offset: 2px; }
 `;
 
 const memo = new Map();
@@ -219,9 +226,34 @@ async function show(img) {
   const data = await loadFilm(id);
   if (current !== img || !img.isConnected || !data[0]) return;
   const href = titleLink(img, id);
-  ensureCard().replaceChildren(...buildCard(id, href, data));
+  const parts = buildCard(id, href, data);
+  const hexa = hexaTitle(data[0]);
+  const hexaLink = hexa ? el('a', 'hexa-link', 'Szukaj w Hexa ↗') : null;
+  if (hexaLink) {
+    hexaLink.href = hexaSearchUrl(hexa);
+    hexaLink.target = '_blank';
+    hexaLink.rel = 'noopener noreferrer';
+    parts.push(hexaLink);
+  }
+  ensureCard().replaceChildren(...parts);
   card.hidden = false;
   place(img);
+  if (hexaLink) void resolveHexaLink(img, hexa, hexaLink);
+}
+
+async function resolveHexaLink(img, title, link) {
+  try {
+    const result = await api.runtime.sendMessage({ type: 'fwe:hexa-link', title });
+    if (result?.status !== 'matched' || current !== img || !enabled ||
+        !img.isConnected || !link.isConnected || !card?.contains(link)) return;
+    const url = hexaTitleUrl(title.type, result.id);
+    if (!url || result.url !== url) return;
+    link.href = url;
+    link.textContent = title.type === 'movie' ? 'Obejrzyj w Hexa ↗' : 'Wybierz odcinek w Hexa ↗';
+    place(img);
+  } catch {
+    // Wyszukiwanie pozostaje dostępne również przy braku odpowiedzi serwisu.
+  }
 }
 
 /**

@@ -1,4 +1,5 @@
 import { RULESETS, api, loadSettings, onSettingsChanged } from './lib/settings.js';
+import { createHexaResolver } from './lib/hexa-resolver.js';
 // NOSTR-OFF: import { appUrl } from './lib/settings.js';
 // NOSTR-OFF: import { parseNick } from './lib/users.js';
 
@@ -22,6 +23,27 @@ const refresh = () => loadSettings().then(syncRules).catch(console.error);
 api.runtime.onInstalled.addListener(refresh);
 api.runtime.onStartup.addListener(refresh);
 onSettingsChanged((settings) => syncRules(settings).catch(console.error));
+
+const resolveHexa = createHexaResolver();
+
+api.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message?.type !== 'fwe:hexa-link') return;
+  let allowed = false;
+  try {
+    const url = new URL(sender.url);
+    allowed = sender.id === api.runtime.id && /^https?:$/.test(url.protocol) &&
+      (url.hostname === 'filmweb.pl' || url.hostname.endsWith('.filmweb.pl'));
+  } catch {
+    // Brak prawidłowego adresu nadawcy.
+  }
+  if (!allowed) {
+    sendResponse(null);
+    return false;
+  }
+  resolveHexa(message.title).then(sendResponse, () => sendResponse(null));
+  // Callback działa również w Chrome 111, bez obsługi Promise w listenerze.
+  return true;
+});
 
 // NOSTR-OFF: otwieranie strony dodatku (blog / wiadomości) — tymczasowo wyłączone.
 // // Skrypt na filmweb.pl nie może sam otworzyć strony dodatku — prosi o to tło.

@@ -4,15 +4,20 @@ Dodatek do Chrome, Firefoksa i Safari, który wzbogaca [filmweb.pl](https://www.
 
 | Funkcja | Jak działa |
 | --- | --- |
-| **Bez reklam** | Blokuje flagę serwisu `window.IRI.csa` na `Promise.resolve(false)` (i `IRI_DA = true`), więc Filmweb sam nie ładuje reklam. Do tego ukrywa sloty reklamowe w CSS i blokuje serwery reklam regułami sieciowymi. |
+| **Bez reklam** | Ogranicza ładowanie reklam, ukrywa sloty reklamowe i blokuje serwery reklam regułami sieciowymi. |
 | **Tryb ciemny** | Ciemne nadpisania kolorów wygenerowane z arkuszy serwisu + przeliczanie w locie stylów tworzonych w JS (panel ocen, profil). |
 | **Czas trwania na plakatach** | Plakietka `2h 22m`; dla seriali i programów średni czas odcinka (`45m / odc.`). |
 | **Karta filmu po najechaniu** | Tytuł, ocena, gatunek, twórcy, opis oraz gdzie obejrzeć w VOD (abonament / wypożyczenie / zakup z cenami), z licznikiem ofert. Dla gier bez sekcji VOD. |
+| **Link do Hexa na karcie** | Automatycznie dopasowuje film lub serial po tytule, roku i rodzaju produkcji. Film otwiera do oglądania, a serial na stronie wyboru odcinka. Przy niepewnym dopasowaniu pokazuje „Szukaj w Hexa”. |
 | **Moje serwisy VOD** | W okienku dodatku zaznaczasz swoje serwisy. Plakaty tytułów dostępnych w tych serwisach dostają ich logo, na karcie są one na górze i wyróżnione, a z opcją „tylko moje” pozostałe są jedynie zliczane. |
 | **Ukrywanie użytkowników** | Wątki, opinie, recenzje i wpisy wskazanych nicków znikają ze strony. |
 | **Blog i wiadomości prywatne (nostr)** | *Tymczasowo wyłączone* — kod jest w repozytorium, ale nie trafia do paczki (patrz niżej). |
 
 Wszystko włącza się i wyłącza w okienku dodatku.
+
+Link do Hexa jest częścią karty po najechaniu. Dopasowanie działa w tle i nie opóźnia wyświetlenia informacji z Filmwebu ani ofert VOD; nie obejmuje gier. Filtr „tylko moje serwisy” dotyczy ofert VOD i nie ukrywa linku do Hexa. Dopasowanie tytułu nie jest potwierdzeniem dostępności odtwarzania.
+
+Przy otwarciu karty dodatek może wysłać tytuł do publicznego API metadanych `theemoviedb.hexa.su`, bez ciasteczek i danych logowania. Potrzebuje dostępu wyłącznie do tego dodatkowego hosta. Wyniki są tymczasowo buforowane w tle dodatku; błędy sieciowe można ponowić. Linki otwierają nową kartę, bez przekazywania adresu strony Filmwebu.
 
 ## Instalacja z kodu
 
@@ -25,7 +30,27 @@ npm run build        # → dist/chrome, dist/firefox, dist/safari
 
 - **Chrome / Edge / Brave:** `chrome://extensions` → Tryb dewelopera → „Załaduj rozpakowane” → `dist/chrome`.
 - **Firefox (128+):** `about:debugging#/runtime/this-firefox` → „Załaduj tymczasowy dodatek” → `dist/firefox/manifest.json`.
-- **Safari (16.4+):** wymaga Xcode. `npm run safari` tworzy projekt w `safari/`; zbuduj go w Xcode i włącz rozszerzenie w ustawieniach Safari. Blokada `IRI.csa` wymaga skryptów `world: "MAIN"` — w starszych Safari reklamy są tylko ukrywane i blokowane sieciowo.
+- **Safari (16.4+):** wymaga Xcode. `npm run safari` tworzy projekt w `safari/`; zbuduj go w Xcode i włącz rozszerzenie w ustawieniach Safari. Pełne blokowanie wymaga skryptów `world: "MAIN"` — w starszych Safari reklamy są tylko ukrywane i blokowane sieciowo.
+
+## Obfuskacja skryptu strony
+
+`src/content/page-world.js` jest wygenerowanym, obfuskowanym plikiem. Build kopiuje go bez dalszych przekształceń do każdej paczki. Zwykłe `npm ci && npm run build` nie wymaga prywatnego źródła ani jego ponownej obfuskacji.
+
+Do edycji zachowaj czytelną wersję poza Git albo w ignorowanym katalogu `.private/`. Po zmianie źródła uruchom:
+
+```sh
+npm run obfuscate:ads -- /pełna/ścieżka/page-world.source.js
+# Bez argumentu: czyta .private/page-world.source.js
+npm test
+npm run test:ads:build
+npm run test:e2e:ads  # lokalny Chrome/Chromium, bez łączenia z Filmwebem
+```
+
+Wersja `javascript-obfuscator` jest przypięta, a seed stały, więc ten sam plik wejściowy daje ten sam wynik. Obfuskacja obejmuje nazwy, przepływ sterowania, dodatkowe martwe gałęzie i tablice tekstów kodowane RC4. Skrypt nie wymaga `eval`, map źródeł, zdalnego kodu ani zmian uprawnień dodatku. Testy wykonują rzeczywisty wygenerowany kod przy zablokowanym dynamicznym generowaniu kodu.
+
+Obfuskacja utrudnia analizę, lecz nie zapewnia tajności: przeglądarka musi wykonać kod, wcześniejsze wersje pozostają w historii Git, a CSS, reguły sieciowe i testy opisujące zachowanie są jawne. Czytelnego źródła nie należy dodawać do publicznego repozytorium.
+
+Ten wariant jest przeznaczony do instalacji ręcznej opisanej powyżej. [Chrome Web Store](https://developer.chrome.com/docs/webstore/program-policies/code-readability) i [Mozilla Add-ons](https://extensionworkshop.com/documentation/publish/add-on-policies/) zabraniają obfuskowanego kodu; wydanie zgłaszane do tych katalogów wymaga czytelnej implementacji zamiast tego pliku. Zasady Mozilli obejmują także podpisywane dodatki rozpowszechniane poza katalogiem.
 
 ## Blog i wiadomości (nostr) — tymczasowo wyłączone
 

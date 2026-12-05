@@ -15,8 +15,11 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "watch": "node scripts/build.mjs --watch",
+    "obfuscate:ads": "node scripts/obfuscate-page-world.mjs",
     "gen:dark": "node scripts/gen-dark.mjs",
     "test": "node --test test/*.test.mjs",
+    "test:ads:build": "npm run build && node scripts/test-page-world-build.mjs",
+    "test:e2e:ads": "npm run build && node scripts/e2e-ads.mjs",
     "test:e2e": "npm run build && node scripts/e2e.mjs",
     "test:e2e:nostr": "npm run build && node scripts/e2e-nostr.mjs",
     "icons": "node scripts/gen-icons.mjs",
@@ -24,6 +27,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "javascript-obfuscator": "5.11.0",
     "postcss": "^8.5.34",
     "puppeteer-core": "^26.0.0",
     "ws": "^8.23.1"
