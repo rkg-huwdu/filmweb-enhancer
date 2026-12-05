@@ -21,6 +21,8 @@ const PAGES = [
   '/serial/Breaking+Bad-2008-430668/episode/list',
   '/person/Morgan+Freeman-176',
   '/news',
+  // Pojedynczy artykuł ma własne arkusze (treść, nagłówek, powiązane filmy), których lista newsów nie ładuje.
+  '/news/Box+office+Polska%3A+%22Ebenezer%22+i+Igrzyska+%C5%9Bmierci%22+hitami+listopada-170004',
   '/reviews',
   '/vod',
   '/program-tv',
